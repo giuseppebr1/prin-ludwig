@@ -9,6 +9,8 @@
 
 # LUDWIG – prototipo per la traduzione della musica in segno visivo
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25584515.svg)](https://doi.org/10.5281/zenodo.25584515)
+
 Prototipo, versione alpha, del progetto **PRIN AFAM 2024 "LUDWIG"** (CUP B53C25003540001), sviluppato dal Conservatorio Statale di Musica "G. Briccialdi" di Terni in collaborazione con il Conservatorio di Musica "A. Scarlatti" di Palermo.
 
 Il progetto studia come trasformare il linguaggio musicale in rappresentazioni visive con l'intelligenza artificiale generativa, pensando prima di tutto a chi è sordo o ipoacusico. Questo deposito contiene il dimostratore, versione 0.10: un progetto TouchDesigner, gli script che lo costruiscono e i workflow ComfyUI che generano le immagini.
@@ -116,7 +118,12 @@ Le immagini nascono da modelli a pesi aperti eseguiti in locale dentro ComfyUI; 
 
 ## Come citare
 
-I dati per la citazione sono nel file `CITATION.cff`. Il codice è pubblicato su https://github.com/giuseppebr1/prin-ludwig; ogni versione è depositata su Zenodo, che le assegna un DOI.
+I dati per la citazione sono nel file `CITATION.cff`. Il codice è pubblicato su https://github.com/giuseppebr1/prin-ludwig; ogni versione è depositata su Zenodo.
+
+- Tutte le versioni: https://doi.org/10.5281/zenodo.25584515 (porta sempre alla più recente)
+- Versione 0.10: https://doi.org/10.5281/zenodo.25584516
+
+> Bruno, G. (2026). *LUDWIG: prototipo per la traduzione della musica in segno visivo in tempo reale* (versione 0.10) [Software]. Zenodo. https://doi.org/10.5281/zenodo.25584516
 
 ## Finanziamento
 
