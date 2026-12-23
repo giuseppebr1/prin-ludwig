@@ -1,0 +1,32 @@
+# Dati per citare il software (Citation File Format). GitHub li mostra in "Cite this repository";
+# Zenodo li usa per descrivere il deposito.
+cff-version: 1.2.0
+message: "Se usi questo software, citalo con i dati riportati qui."
+type: software
+title: "LUDWIG: prototipo per la traduzione della musica in segno visivo in tempo reale"
+version: "0.10"
+authors:
+  - family-names: Bruno
+    given-names: Giuseppe
+    affiliation: 'Conservatorio Statale di Musica "G. Briccialdi" di Terni'
+license: MIT
+keywords:
+  - visualizzazione musicale
+  - accessibilità
+  - persone sorde e ipoacusiche
+  - intelligenza artificiale generativa
+  - TouchDesigner
+  - ComfyUI
+  - tempo reale
+abstract: >-
+  Prototipo (versione alpha) del progetto PRIN AFAM 2024 "LUDWIG": traduce la musica in un segno
+  visivo in tempo reale, pensato per l'ascolto da parte di persone sorde o ipoacusiche. Un progetto
+  TouchDesigner riceve via OSC i descrittori di un motore di analisi audio esterno, li riporta a tre
+  grandezze (Energia, Piacevolezza, Tensione) e ne ricava una figura animata a 60 immagini al
+  secondo; un secondo strato chiede a ComfyUI, in locale e con modelli a pesi aperti, un'immagine
+  generata ogni tre secondi circa. Il deposito contiene il progetto TouchDesigner, gli script che lo
+  costruiscono e i workflow ComfyUI; non contiene il motore audio, i modelli e le registrazioni
+  musicali. Il software è stato realizzato con il finanziamento del Ministero dell'Università e
+  della Ricerca nell'ambito del Bando PRIN AFAM 2024 (progetto "LUDWIG", CUP B53C25003540001).
+date-released: "2026-12-24"
+repository-code: "https://github.com/giuseppebr1/prin-ludwig"

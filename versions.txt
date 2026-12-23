@@ -1,0 +1,57 @@
+LUDWIG - prototipo PRIN AFAM 2024 - versioni dell'ambiente di lavoro
+Rilevate sul PC di sviluppo.
+
+MACCHINA
+  Sistema operativo        Windows 10
+  Scheda grafica           NVIDIA GeForce RTX 2080 Ti, 11 GB
+
+TOUCHDESIGNER
+  Versione                 2025.33230 (licenza Educational)
+  Python interno           3.11.15 - numpy 2.1.2 - OpenCV 4.11.0
+  Progetto                 LUDWIG_PRIN_0.10_public.toe  6408e3fe1eabd4ff
+
+COMFYUI
+  Versione                 0.46.3 (Comfy Desktop, installazione locale)
+  Frontend                 1.59.10
+  Python                   3.13.12
+  PyTorch                  2.12.1+cu130
+  Indirizzo                127.0.0.1:8188 (solo questa macchina)
+  Avvio                    con --disable-partner-nodes (nessun nodo a pagamento o in cloud) e --reserve-vram 3
+  Nodi aggiunti            ComfyUI-TD 1.1.12 (LoadTDImage, ImagetoTD(JPEG), StringtoTD)
+  Modello usato            sd_turbo.safetensors (SD-Turbo, Stability AI) - l'unico checkpoint installato
+  ControlNet, LoRA, VAE    nessuno usato dal prototipo
+
+MOTORE AUDIO
+  prin-main                commit 27e510f (non modificata)
+  prin-live-rhythm         variante con rilevamento della pulsazione: gli script del prototipo non la usano
+  Pubblicazione OSC        127.0.0.1:9000, un pacchetto ogni 20 ms (--publish-ms 20)
+
+SCRIPT DEL PROTOTIPO (cartella script; workflow nella cartella workflow) - primi 16 caratteri dello sha256
+  ludwig_build_segno.py                      324aa58040718e49   modello emotivo, segno (palla e figura), strato generato (Schema B e Schema C), riproduzione dei due brani dello studio
+  ludwig_figura.py                           3d04b77996109dc6   la figura: dai descrittori alla figura di vibrazione e ai colori delle nove schede (dalla versione 0.5)
+  ludwig_build_prin.py                       3beff8814603ddbf   ricevitore del motore PRIN
+  ludwig_build_schema_a.py                   8adc5610f29c9441   strato ComfyUI della prima versione (Schema A)
+  ludwig_build_rhythm.py                     bf878f53c9452b06   strato ritmico della prima versione
+  workflow_schema_b.py                       b67a8cf548cfcc4b   generatore del workflow ComfyUI dello Schema B
+  ludwig_generazione.py                      b11177e1331e6a75   regia: dallo stato emotivo alla richiesta per ComfyUI (con la figura: nove materie, una per scheda)
+  workflow_schema_c.py                       cecf1d064c9fa4c7   generatore del workflow ComfyUI dello Schema C (FLUX.2 klein 4B)
+  LUDWIG_SchemaC_klein_api.json              fafe1e3e3b22a7a5   lo stesso workflow in formato API (25 nodi)
+  LUDWIG_SchemaB_materia_SDTurbo_api.json    27c1f1562d991f8c   lo stesso workflow in formato API (32 nodi)
+  prin_emulatore.py                          cf16a5b8739e197d   emulatore del mittente OSC del motore
+
+VERSIONI INTERNE
+  Mappa del modello emotivo     tabella emotion_model/mappa, voce map_version
+  Regia della generazione       gen-0.6 (tabella layer_semantic_b/generazione, voce versione)
+  Figura                        figura-0.5 (tabella emotion_model/figura, voce versione)
+
+IA GENERATIVA
+  In cloud                 solo Claude (Anthropic), usato per lo sviluppo
+  In locale                dentro ComfyUI: SD-Turbo (Schema B) e, dalla versione 0.6, FLUX.2 [klein] 4B (Schema C), scelto nel parametro Modello di layer_semantic_b
+  File di FLUX.2 klein     nella cartella models di ComfyUI, verificati con sha256:
+                           diffusion_models\flux-2-klein-4b-fp8.safetensors   4 070 624 520 byte   97ed34fe0567e436   huggingface.co/black-forest-labs/FLUX.2-klein-4b-fp8 (Apache 2.0)
+                           text_encoders\qwen_3_4b.safetensors                8 044 982 048 byte   6c671498573ac2f7   huggingface.co/Comfy-Org/Flux-2-Klein-4B
+                           vae\flux2-vae.safetensors                            336 213 556 byte   d64f3a68e1cc4f9f   huggingface.co/Comfy-Org/Flux-2-Dev
+  Nessun altro servizio o modello di IA generativa e' usato dal prototipo.
+
+NON INCLUSI
+  Motore audio PRIN (github.com/mattiaamato-hub/prin), modelli, registrazioni musicali e descrittori dei brani.
