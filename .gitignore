@@ -1,0 +1,24 @@
+# Materiali che non vanno pubblicati
+# registrazioni musicali e video
+*.wav
+*.mp3
+*.flac
+*.aif
+*.aiff
+*.m4a
+*.ogg
+*.mp4
+*.mov
+# descrittori dei brani e registri delle sessioni
+*.npz
+*.log
+# modelli
+*.safetensors
+*.ckpt
+# salvataggi di TouchDesigner: si pubblica solo la versione pubblica
+Backup/
+*.toe
+!TouchDesigner/LUDWIG_PRIN_0.10_public.toe
+# strumenti di sviluppo
+ludwig_bridge_install.py
+__pycache__/
