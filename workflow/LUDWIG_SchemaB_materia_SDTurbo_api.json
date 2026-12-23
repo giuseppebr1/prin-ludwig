@@ -1,0 +1,483 @@
+{
+  "4": {
+    "class_type": "CheckpointLoaderSimple",
+    "_meta": {
+      "title": "Modello SD-Turbo"
+    },
+    "inputs": {
+      "ckpt_name": "sd_turbo.safetensors"
+    }
+  },
+  "20": {
+    "class_type": "FreeU_V2",
+    "_meta": {
+      "title": "FreeU: piu dettaglio senza costo"
+    },
+    "inputs": {
+      "model": [
+        "4",
+        0
+      ],
+      "b1": 1.3,
+      "b2": 1.4,
+      "s1": 0.9,
+      "s2": 0.2
+    }
+  },
+  "10": {
+    "class_type": "LoadTDImage",
+    "_meta": {
+      "title": "TD IN - immagine di partenza (guida + ultima generata)"
+    },
+    "inputs": {
+      "image": ""
+    }
+  },
+  "11": {
+    "class_type": "ImageScale",
+    "_meta": {
+      "title": "Guardia - prima passata"
+    },
+    "inputs": {
+      "image": [
+        "10",
+        0
+      ],
+      "upscale_method": "bilinear",
+      "width": 768,
+      "height": 432,
+      "crop": "center"
+    }
+  },
+  "12": {
+    "class_type": "VAEEncode",
+    "_meta": {
+      "title": "VAE Encode"
+    },
+    "inputs": {
+      "pixels": [
+        "11",
+        0
+      ],
+      "vae": [
+        "4",
+        2
+      ]
+    }
+  },
+  "30": {
+    "class_type": "LoadTDImage",
+    "_meta": {
+      "title": "TD IN - maschera del nucleo (bianco attorno alla palla)"
+    },
+    "inputs": {
+      "image": ""
+    }
+  },
+  "31": {
+    "class_type": "ImageScale",
+    "_meta": {
+      "title": "Guardia - maschera"
+    },
+    "inputs": {
+      "image": [
+        "30",
+        0
+      ],
+      "upscale_method": "bilinear",
+      "width": 768,
+      "height": 432,
+      "crop": "center"
+    }
+  },
+  "32": {
+    "class_type": "ImageToMask",
+    "_meta": {
+      "title": "Maschera del nucleo"
+    },
+    "inputs": {
+      "image": [
+        "31",
+        0
+      ],
+      "channel": "red"
+    }
+  },
+  "33": {
+    "class_type": "InvertMask",
+    "_meta": {
+      "title": "Maschera dell ambiente"
+    },
+    "inputs": {
+      "mask": [
+        "32",
+        0
+      ]
+    }
+  },
+  "7": {
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "Negativo (inattivo con CFG 1)"
+    },
+    "inputs": {
+      "clip": [
+        "4",
+        1
+      ],
+      "text": ""
+    }
+  },
+  "40": {
+    "class_type": "ConditioningAverage",
+    "_meta": {
+      "title": "Piacevolezza bassa: tristezza -> inquietudine (peso = Energia)"
+    },
+    "inputs": {
+      "conditioning_to": [
+        "62",
+        0
+      ],
+      "conditioning_from": [
+        "61",
+        0
+      ],
+      "conditioning_to_strength": 0.5
+    }
+  },
+  "41": {
+    "class_type": "ConditioningAverage",
+    "_meta": {
+      "title": "Piacevolezza alta: serenita -> gioia (peso = Energia)"
+    },
+    "inputs": {
+      "conditioning_to": [
+        "64",
+        0
+      ],
+      "conditioning_from": [
+        "63",
+        0
+      ],
+      "conditioning_to_strength": 0.5
+    }
+  },
+  "42": {
+    "class_type": "ConditioningAverage",
+    "_meta": {
+      "title": "Basso -> alto (peso = Piacevolezza)"
+    },
+    "inputs": {
+      "conditioning_to": [
+        "41",
+        0
+      ],
+      "conditioning_from": [
+        "40",
+        0
+      ],
+      "conditioning_to_strength": 0.5
+    }
+  },
+  "43": {
+    "class_type": "ConditioningAverage",
+    "_meta": {
+      "title": "Ambiente -> tensione (peso = Tensione)"
+    },
+    "inputs": {
+      "conditioning_to": [
+        "65",
+        0
+      ],
+      "conditioning_from": [
+        "42",
+        0
+      ],
+      "conditioning_to_strength": 0.0
+    }
+  },
+  "44": {
+    "class_type": "ConditioningSetMask",
+    "_meta": {
+      "title": "Ambiente: fuori dal nucleo"
+    },
+    "inputs": {
+      "conditioning": [
+        "43",
+        0
+      ],
+      "mask": [
+        "33",
+        0
+      ],
+      "strength": 1.0,
+      "set_cond_area": "default"
+    }
+  },
+  "45": {
+    "class_type": "ConditioningSetMask",
+    "_meta": {
+      "title": "Nucleo: attorno alla palla"
+    },
+    "inputs": {
+      "conditioning": [
+        "66",
+        0
+      ],
+      "mask": [
+        "32",
+        0
+      ],
+      "strength": 0.8,
+      "set_cond_area": "default"
+    }
+  },
+  "46": {
+    "class_type": "ConditioningCombine",
+    "_meta": {
+      "title": "Ambiente + nucleo"
+    },
+    "inputs": {
+      "conditioning_1": [
+        "44",
+        0
+      ],
+      "conditioning_2": [
+        "45",
+        0
+      ]
+    }
+  },
+  "18": {
+    "class_type": "ManualSigmas",
+    "_meta": {
+      "title": "TD IN - sigma della prima passata (quanto si allontana dalla partenza)"
+    },
+    "inputs": {
+      "sigmas": "9.0, 0"
+    }
+  },
+  "14": {
+    "class_type": "KSamplerSelect",
+    "_meta": {
+      "title": "Sampler"
+    },
+    "inputs": {
+      "sampler_name": "euler_ancestral"
+    }
+  },
+  "3": {
+    "class_type": "SamplerCustom",
+    "_meta": {
+      "title": "Prima passata 768x432"
+    },
+    "inputs": {
+      "model": [
+        "20",
+        0
+      ],
+      "add_noise": true,
+      "noise_seed": 1207,
+      "cfg": 1.0,
+      "positive": [
+        "46",
+        0
+      ],
+      "negative": [
+        "7",
+        0
+      ],
+      "sampler": [
+        "14",
+        0
+      ],
+      "sigmas": [
+        "18",
+        0
+      ],
+      "latent_image": [
+        "12",
+        0
+      ]
+    }
+  },
+  "50": {
+    "class_type": "LatentUpscale",
+    "_meta": {
+      "title": "Ingrandimento del latente"
+    },
+    "inputs": {
+      "samples": [
+        "3",
+        0
+      ],
+      "upscale_method": "bislerp",
+      "width": 1024,
+      "height": 576,
+      "crop": "disabled"
+    }
+  },
+  "52": {
+    "class_type": "ManualSigmas",
+    "_meta": {
+      "title": "TD IN - sigma della seconda passata (rifinitura)"
+    },
+    "inputs": {
+      "sigmas": "2.5, 0"
+    }
+  },
+  "53": {
+    "class_type": "SamplerCustom",
+    "_meta": {
+      "title": "Seconda passata 1024x576"
+    },
+    "inputs": {
+      "model": [
+        "20",
+        0
+      ],
+      "add_noise": true,
+      "noise_seed": 1208,
+      "cfg": 1.0,
+      "positive": [
+        "46",
+        0
+      ],
+      "negative": [
+        "7",
+        0
+      ],
+      "sampler": [
+        "14",
+        0
+      ],
+      "sigmas": [
+        "52",
+        0
+      ],
+      "latent_image": [
+        "50",
+        0
+      ]
+    }
+  },
+  "8": {
+    "class_type": "VAEDecode",
+    "_meta": {
+      "title": "VAE Decode"
+    },
+    "inputs": {
+      "samples": [
+        "53",
+        0
+      ],
+      "vae": [
+        "4",
+        2
+      ]
+    }
+  },
+  "61": {
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "TD IN - prompt: tristezza"
+    },
+    "inputs": {
+      "clip": [
+        "4",
+        1
+      ],
+      "text": "dark ink clouds dissolving in still water, sparse slow drifting dust, heavy mist, dim cold light, soft matte grain, seamless all-over texture, flat frontal view, abstract macro texture"
+    }
+  },
+  "62": {
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "TD IN - prompt: inquietudine"
+    },
+    "inputs": {
+      "clip": [
+        "4",
+        1
+      ],
+      "text": "tangled taut black fibres and sharp cracked obsidian shards, turbulent smoke, harsh raking light, rough gritty grain, seamless all-over texture, flat frontal view, abstract macro texture"
+    }
+  },
+  "63": {
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "TD IN - prompt: serenita"
+    },
+    "inputs": {
+      "clip": [
+        "4",
+        1
+      ],
+      "text": "wide smooth silk veils folding slowly, pearly translucent haze, soft diffuse glow, fine velvet grain, seamless all-over texture, flat frontal view, abstract macro texture"
+    }
+  },
+  "64": {
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "TD IN - prompt: gioia"
+    },
+    "inputs": {
+      "clip": [
+        "4",
+        1
+      ],
+      "text": "dense radiant flowing threads and sparkling glass beads, swirling luminous ribbons, bright light, crisp fine grain, seamless all-over texture, flat frontal view, abstract macro texture"
+    }
+  },
+  "65": {
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "TD IN - prompt: tensione"
+    },
+    "inputs": {
+      "clip": [
+        "4",
+        1
+      ],
+      "text": "twisted knotted wires under strain, fractured crystalline edges, splinters, high contrast, seamless all-over texture, flat frontal view, abstract macro texture"
+    }
+  },
+  "66": {
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "TD IN - prompt: nucleo"
+    },
+    "inputs": {
+      "clip": [
+        "4",
+        1
+      ],
+      "text": "corona of fine dense filaments radiating from the centre, intricate detail, flat frontal view"
+    }
+  },
+  "15": {
+    "class_type": "ImagetoTD(JPEG)",
+    "_meta": {
+      "title": "TD OUT - immagine JPEG"
+    },
+    "inputs": {
+      "images": [
+        "8",
+        0
+      ],
+      "quality": 88,
+      "broadcast": false
+    }
+  },
+  "16": {
+    "class_type": "StringtoTD",
+    "_meta": {
+      "title": "TD OUT - eco ID keyframe"
+    },
+    "inputs": {
+      "text": "KF-00000",
+      "prefix": "kf_id=",
+      "broadcast": false
+    }
+  }
+}

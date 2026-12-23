@@ -1,0 +1,334 @@
+{
+  "1": {
+    "class_type": "UNETLoader",
+    "_meta": {
+      "title": "Modello FLUX.2 klein 4B"
+    },
+    "inputs": {
+      "unet_name": "flux-2-klein-4b-fp8.safetensors",
+      "weight_dtype": "default"
+    }
+  },
+  "2": {
+    "class_type": "CLIPLoader",
+    "_meta": {
+      "title": "Codificatore di testo Qwen3-4B"
+    },
+    "inputs": {
+      "clip_name": "qwen_3_4b.safetensors",
+      "type": "flux2",
+      "device": "default"
+    }
+  },
+  "3": {
+    "class_type": "VAELoader",
+    "_meta": {
+      "title": "VAE di FLUX.2"
+    },
+    "inputs": {
+      "vae_name": "flux2-vae.safetensors"
+    }
+  },
+  "20": {
+    "class_type": "LoadTDImage",
+    "_meta": {
+      "title": "TD IN - guida: la figura estesa a tutto lo schermo"
+    },
+    "inputs": {
+      "image": ""
+    }
+  },
+  "21": {
+    "class_type": "ImageScale",
+    "_meta": {
+      "title": "Guardia - taglia"
+    },
+    "inputs": {
+      "image": [
+        "20",
+        0
+      ],
+      "upscale_method": "bilinear",
+      "width": 1024,
+      "height": 576,
+      "crop": "center"
+    }
+  },
+  "22": {
+    "class_type": "VAEEncode",
+    "_meta": {
+      "title": "VAE Encode"
+    },
+    "inputs": {
+      "pixels": [
+        "21",
+        0
+      ],
+      "vae": [
+        "3",
+        0
+      ]
+    }
+  },
+  "5": {
+    "class_type": "ConditioningAverage",
+    "_meta": {
+      "title": "TD IN - le due schede dominanti (peso = parte della seconda)"
+    },
+    "inputs": {
+      "conditioning_to": [
+        "41",
+        0
+      ],
+      "conditioning_from": [
+        "40",
+        0
+      ],
+      "conditioning_to_strength": 0.0
+    }
+  },
+  "6": {
+    "class_type": "BasicGuider",
+    "_meta": {
+      "title": "Guida del campionamento"
+    },
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ],
+      "conditioning": [
+        "5",
+        0
+      ]
+    }
+  },
+  "7": {
+    "class_type": "Flux2Scheduler",
+    "_meta": {
+      "title": "TD IN - passi della scala"
+    },
+    "inputs": {
+      "steps": 5,
+      "width": 1024,
+      "height": 576
+    }
+  },
+  "23": {
+    "class_type": "SplitSigmas",
+    "_meta": {
+      "title": "TD IN - da quale passo si parte (prima: la guida resta)"
+    },
+    "inputs": {
+      "sigmas": [
+        "7",
+        0
+      ],
+      "step": 2
+    }
+  },
+  "8": {
+    "class_type": "KSamplerSelect",
+    "_meta": {
+      "title": "Sampler"
+    },
+    "inputs": {
+      "sampler_name": "euler"
+    }
+  },
+  "9": {
+    "class_type": "RandomNoise",
+    "_meta": {
+      "title": "TD IN - seme"
+    },
+    "inputs": {
+      "noise_seed": 1207
+    }
+  },
+  "11": {
+    "class_type": "SamplerCustomAdvanced",
+    "_meta": {
+      "title": "Campionamento dagli ultimi passi"
+    },
+    "inputs": {
+      "noise": [
+        "9",
+        0
+      ],
+      "guider": [
+        "6",
+        0
+      ],
+      "sampler": [
+        "8",
+        0
+      ],
+      "sigmas": [
+        "23",
+        1
+      ],
+      "latent_image": [
+        "22",
+        0
+      ]
+    }
+  },
+  "12": {
+    "class_type": "VAEDecode",
+    "_meta": {
+      "title": "VAE Decode"
+    },
+    "inputs": {
+      "samples": [
+        "11",
+        0
+      ],
+      "vae": [
+        "3",
+        0
+      ]
+    }
+  },
+  "40": {
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "TD IN - materia: tristezza"
+    },
+    "inputs": {
+      "clip": [
+        "2",
+        0
+      ],
+      "text": "tristezza"
+    }
+  },
+  "41": {
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "TD IN - materia: nostalgia"
+    },
+    "inputs": {
+      "clip": [
+        "2",
+        0
+      ],
+      "text": "nostalgia"
+    }
+  },
+  "42": {
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "TD IN - materia: gioia"
+    },
+    "inputs": {
+      "clip": [
+        "2",
+        0
+      ],
+      "text": "gioia"
+    }
+  },
+  "43": {
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "TD IN - materia: meraviglia"
+    },
+    "inputs": {
+      "clip": [
+        "2",
+        0
+      ],
+      "text": "meraviglia"
+    }
+  },
+  "44": {
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "TD IN - materia: serenita"
+    },
+    "inputs": {
+      "clip": [
+        "2",
+        0
+      ],
+      "text": "serenita"
+    }
+  },
+  "45": {
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "TD IN - materia: tensione"
+    },
+    "inputs": {
+      "clip": [
+        "2",
+        0
+      ],
+      "text": "tensione"
+    }
+  },
+  "46": {
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "TD IN - materia: potenza"
+    },
+    "inputs": {
+      "clip": [
+        "2",
+        0
+      ],
+      "text": "potenza"
+    }
+  },
+  "47": {
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "TD IN - materia: trascendenza"
+    },
+    "inputs": {
+      "clip": [
+        "2",
+        0
+      ],
+      "text": "trascendenza"
+    }
+  },
+  "48": {
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "TD IN - materia: tenerezza"
+    },
+    "inputs": {
+      "clip": [
+        "2",
+        0
+      ],
+      "text": "tenerezza"
+    }
+  },
+  "15": {
+    "class_type": "ImagetoTD(JPEG)",
+    "_meta": {
+      "title": "TD OUT - immagine JPEG"
+    },
+    "inputs": {
+      "images": [
+        "12",
+        0
+      ],
+      "quality": 88,
+      "broadcast": false
+    }
+  },
+  "16": {
+    "class_type": "StringtoTD",
+    "_meta": {
+      "title": "TD OUT - eco ID keyframe"
+    },
+    "inputs": {
+      "text": "KF-00000",
+      "prefix": "kf_id=",
+      "broadcast": false
+    }
+  }
+}

@@ -1,0 +1,190 @@
+{
+  "4": {
+    "class_type": "CheckpointLoaderSimple",
+    "_meta": {
+      "title": "Modello"
+    },
+    "inputs": {
+      "ckpt_name": "sd_turbo.safetensors"
+    }
+  },
+  "10": {
+    "class_type": "LoadTDImage",
+    "_meta": {
+      "title": "TD IN - immagine di controllo (control_out)"
+    },
+    "inputs": {
+      "image": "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"
+    }
+  },
+  "11": {
+    "class_type": "ImageScale",
+    "_meta": {
+      "title": "Guardia - forza 512x512"
+    },
+    "inputs": {
+      "image": [
+        "10",
+        0
+      ],
+      "upscale_method": "bilinear",
+      "width": 512,
+      "height": 512,
+      "crop": "center"
+    }
+  },
+  "12": {
+    "class_type": "VAEEncode",
+    "_meta": {
+      "title": "VAE Encode"
+    },
+    "inputs": {
+      "pixels": [
+        "11",
+        0
+      ],
+      "vae": [
+        "4",
+        2
+      ]
+    }
+  },
+  "6": {
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "TD IN - prompt"
+    },
+    "inputs": {
+      "clip": [
+        "4",
+        1
+      ],
+      "text": "abstract field of thin suspended filaments intertwining in a dark space, warm low raking light, tactile material texture, non-figurative, amber and ivory on deep indigo"
+    }
+  },
+  "7": {
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "Negativo (inattivo con CFG 1)"
+    },
+    "inputs": {
+      "clip": [
+        "4",
+        1
+      ],
+      "text": ""
+    }
+  },
+  "13": {
+    "class_type": "SDTurboScheduler",
+    "_meta": {
+      "title": "Scheduler base (fisso: 1 step, denoise 1.0)"
+    },
+    "inputs": {
+      "model": [
+        "4",
+        0
+      ],
+      "steps": 1,
+      "denoise": 1.0
+    }
+  },
+  "18": {
+    "class_type": "SetFirstSigma",
+    "_meta": {
+      "title": "TD IN - sigma (forza dell'IA)"
+    },
+    "inputs": {
+      "sigmas": [
+        "13",
+        0
+      ],
+      "sigma": 4.4
+    }
+  },
+  "14": {
+    "class_type": "KSamplerSelect",
+    "_meta": {
+      "title": "Sampler"
+    },
+    "inputs": {
+      "sampler_name": "euler_ancestral"
+    }
+  },
+  "3": {
+    "class_type": "SamplerCustom",
+    "_meta": {
+      "title": "TD IN - seed (1 step, CFG 1)"
+    },
+    "inputs": {
+      "model": [
+        "4",
+        0
+      ],
+      "add_noise": true,
+      "noise_seed": 1207,
+      "cfg": 1.0,
+      "positive": [
+        "6",
+        0
+      ],
+      "negative": [
+        "7",
+        0
+      ],
+      "sampler": [
+        "14",
+        0
+      ],
+      "sigmas": [
+        "18",
+        0
+      ],
+      "latent_image": [
+        "12",
+        0
+      ]
+    }
+  },
+  "8": {
+    "class_type": "VAEDecode",
+    "_meta": {
+      "title": "VAE Decode"
+    },
+    "inputs": {
+      "samples": [
+        "3",
+        0
+      ],
+      "vae": [
+        "4",
+        2
+      ]
+    }
+  },
+  "15": {
+    "class_type": "ImagetoTD(JPEG)",
+    "_meta": {
+      "title": "TD OUT - keyframe JPEG q85"
+    },
+    "inputs": {
+      "images": [
+        "8",
+        0
+      ],
+      "quality": 85,
+      "broadcast": false
+    }
+  },
+  "16": {
+    "class_type": "StringtoTD",
+    "_meta": {
+      "title": "TD OUT - eco ID keyframe"
+    },
+    "inputs": {
+      "text": "A1-0000",
+      "prefix": "kf_id=",
+      "broadcast": false
+    }
+  }
+}
