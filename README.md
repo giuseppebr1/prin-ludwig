@@ -15,7 +15,7 @@
 
 Alpha prototype from the Italian research project **PRIN AFAM 2024 "LUDWIG"** (CUP B53C25003540001), developed by the Conservatorio Statale di Musica "G. Briccialdi" in Terni in collaboration with the Conservatorio di Musica "A. Scarlatti" in Palermo.
 
-The project studies how generative artificial intelligence can turn musical language into visual representations, designed first of all for people who are deaf or hard of hearing. This repository contains the demonstrator, version 0.10: a TouchDesigner project, the scripts that build it and the ComfyUI workflows that generate the images.
+The project studies how generative artificial intelligence can turn musical language into visual representations, designed first of all for people who are deaf or hard of hearing. This repository contains the demonstrator, version 0.10.1: a TouchDesigner project, the scripts that build it and the ComfyUI workflows that generate the images.
 
 > This software was produced with funding from the Italian Ministry of University and Research under the PRIN AFAM 2024 call.
 
@@ -43,7 +43,7 @@ No information is conveyed by colour alone: each emotion card has its own colour
 
 | Folder or file | Contents |
 |---|---|
-| `TouchDesigner/LUDWIG_PRIN_0.10_public.toe` | The TouchDesigner project, without the development tools and without the playback of the recorded pieces |
+| `TouchDesigner/LUDWIG_PRIN_0.10_public.toe` | The TouchDesigner project, without the development tools and without the playback of the recorded pieces; unchanged since version 0.10 |
 | `script/ludwig_build_schema_a.py` | Creates the base network and the ComfyUI layer of the first version (Schema A) |
 | `script/ludwig_build_rhythm.py` | Rhythm layer of the first version: test score and GPU particles |
 | `script/ludwig_build_prin.py` | OSC receiver for the audio engine |
@@ -102,6 +102,13 @@ This is a demonstrator, not a finished product.
 - The slow layer produces a sequence of still images, not video.
 - `ludwig_build_segno.py` is produced by an assembly tool that is not included; the file is complete as it is.
 
+## Versions
+
+| Version | Changes |
+|---|---|
+| 0.10.1 | Documentation and citation data in English, with an Italian translation. The TouchDesigner project, the scripts and the workflows are identical to version 0.10 |
+| 0.10 | First public version, documented in Italian |
+
 ## Use of artificial intelligence
 
 The images come from open-weight models run locally inside ComfyUI; the prototype uses no paid services and no cloud nodes. The code was developed with the assistance of Claude (Anthropic).
@@ -123,10 +130,9 @@ The images come from open-weight models run locally inside ComfyUI; the prototyp
 
 Citation data are in the `CITATION.cff` file. The code is published at https://github.com/giuseppebr1/prin-ludwig; every version is deposited on Zenodo.
 
-- All versions: https://doi.org/10.5281/zenodo.25584515 (always resolves to the latest)
-- Version 0.10: https://doi.org/10.5281/zenodo.25584516
+> Bruno, G. (2026). *LUDWIG: a prototype for translating music into a real-time visual sign* [Software]. Zenodo. https://doi.org/10.5281/zenodo.25584515
 
-> Bruno, G. (2026). *LUDWIG: a prototype for translating music into a real-time visual sign* (version 0.10) [Software]. Zenodo. https://doi.org/10.5281/zenodo.25584516
+This DOI covers all versions and always resolves to the latest one. Each version also has its own DOI, listed under "Versions" on the Zenodo page: to refer to a specific version, add its number to the citation and use that DOI.
 
 ## Funding
 
