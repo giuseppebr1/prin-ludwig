@@ -18,6 +18,11 @@ keywords:
   - TouchDesigner
   - ComfyUI
   - tempo reale
+  - music visualization
+  - accessibility
+  - deaf and hard of hearing
+  - generative artificial intelligence
+  - real-time
 abstract: >-
   Prototipo (versione alpha) del progetto PRIN AFAM 2024 "LUDWIG": traduce la musica in un segno
   visivo in tempo reale, pensato per l'ascolto da parte di persone sorde o ipoacusiche. Un progetto
@@ -28,6 +33,16 @@ abstract: >-
   costruiscono e i workflow ComfyUI; non contiene il motore audio, i modelli e le registrazioni
   musicali. Il software è stato realizzato con il finanziamento del Ministero dell'Università e
   della Ricerca nell'ambito del Bando PRIN AFAM 2024 (progetto "LUDWIG", CUP B53C25003540001).
+
+  English: alpha prototype from the Italian research project PRIN AFAM 2024 "LUDWIG". It translates
+  music into a real-time visual sign designed for deaf and hard-of-hearing audiences. A
+  TouchDesigner project receives the descriptors of an external audio analysis engine over OSC,
+  reduces them to three dimensions (Energy, Pleasantness, Tension) and draws an animated figure at
+  60 frames per second; a second layer asks a local ComfyUI instance, using open-weight models
+  only, for a generated image about every three seconds. The repository contains the TouchDesigner
+  project, the scripts that build it and the ComfyUI workflows; it does not contain the audio
+  engine, the models or the music recordings. Funded by the Italian Ministry of University and
+  Research under the PRIN AFAM 2024 call (project "LUDWIG", CUP B53C25003540001).
 date-released: "2026-12-24"
 repository-code: "https://github.com/giuseppebr1/prin-ludwig"
 doi: 10.5281/zenodo.25584515

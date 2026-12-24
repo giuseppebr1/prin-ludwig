@@ -9,6 +9,8 @@
 
 # LUDWIG – prototipo per la traduzione della musica in segno visivo
 
+**Italiano** · [English](README.en.md)
+
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25584515.svg)](https://doi.org/10.5281/zenodo.25584515)
 
 Prototipo, versione alpha, del progetto **PRIN AFAM 2024 "LUDWIG"** (CUP B53C25003540001), sviluppato dal Conservatorio Statale di Musica "G. Briccialdi" di Terni in collaborazione con il Conservatorio di Musica "A. Scarlatti" di Palermo.
@@ -17,7 +19,7 @@ Il progetto studia come trasformare il linguaggio musicale in rappresentazioni v
 
 > Il software è stato realizzato con il finanziamento del Ministero dell'Università e della Ricerca nell'ambito del Bando PRIN AFAM 2024.
 
-**English summary.** Alpha prototype from the Italian research project PRIN AFAM 2024 "LUDWIG". It turns music into a real-time visual sign designed for deaf and hard-of-hearing audiences. A TouchDesigner project receives audio descriptors over OSC, maps them to three dimensions (Energy, Pleasantness, Tension) and draws an animated figure at 60 fps, while a slower layer asks a local ComfyUI instance for a generated image about every three seconds, using open-weight models only. The audio analysis engine, the models and the music recordings are not included. Code comments and documentation are in Italian.
+**English summary.** Alpha prototype from the Italian research project PRIN AFAM 2024 "LUDWIG". It turns music into a real-time visual sign designed for deaf and hard-of-hearing audiences. A TouchDesigner project receives audio descriptors over OSC, maps them to three dimensions (Energy, Pleasantness, Tension) and draws an animated figure at 60 fps, while a slower layer asks a local ComfyUI instance for a generated image about every three seconds, using open-weight models only. The audio analysis engine, the models and the music recordings are not included. Code comments are in Italian. Full English documentation, with a glossary of the Italian names: [README.en.md](README.en.md).
 
 ## Come funziona
 
@@ -52,6 +54,7 @@ Nessuna informazione è affidata al solo colore: ogni scheda emotiva ha colore, 
 | `script/prin_emulatore.py` | Emulatore del formato OSC del motore audio, per provare il ricevitore senza il motore |
 | `script/prin_prova_ritardi_e_falsi_attacchi.py` | Prova su ritardi e falsi attacchi; richiede il motore audio |
 | `workflow/` | I tre workflow ComfyUI, nel formato dell'interfaccia e nel formato API |
+| `README.en.md` | Questa documentazione in inglese, con un glossario dei nomi italiani usati nel progetto |
 | `versions.txt` | Versioni dell'ambiente di lavoro e impronte dei file |
 
 ## Requisiti
