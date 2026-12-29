@@ -1,4 +1,6 @@
-# LUDWIG - ricevitore del motore audio PRIN (github.com/mattiaamato-hub/prin) in TouchDesigner.
+# LUDWIG - ricevitore del motore audio PRIN (github.com/mattiaamato-hub/ludwig) in TouchDesigner.
+# Motore audio: Amato, M. (2026). LUDWIG Music Features Extraction (Live) (Version v1.1.0)
+# [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25759468
 # Uso: incolla in un Text DAT dentro /project1 e fai Run Script, dopo ludwig_build_schema_a.py
 # e ludwig_build_rhythm.py. Si puo' rilanciare: sostituisce solo i propri nodi.
 #
@@ -11,7 +13,8 @@
 # Con 'Usa la partitura di prova' spento su analysis_fast, fast_bus segue il motore PRIN.
 # Senza pacchetti dal motore il bus va in silenzio (loudness -120 dBFS).
 # Strengthmin 55 e Rmsmin -55 tarati sui due brani dello studio.
-# Non crea e non distrugge GLSL TOP. Collaudato su TouchDesigner 2025.33230, prin-main, commit 27e510f.
+# Non crea e non distrugge GLSL TOP. Collaudato su TouchDesigner 2025.33230, motore audio
+# al commit 27e510f, con lo stesso codice della v1.1.0.
 
 ROOT = op('/project1')
 REPORT = {'creati': [], 'rimossi': [], 'parametri_mancanti': [], 'riferimenti': {}}
