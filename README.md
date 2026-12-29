@@ -15,7 +15,7 @@
 
 Alpha prototype from the Italian research project **PRIN AFAM 2024 "LUDWIG"** (CUP B53C25003540001), developed by the Conservatorio Statale di Musica "G. Briccialdi" in Terni in collaboration with the Conservatorio di Musica "A. Scarlatti" in Palermo.
 
-The project studies how generative artificial intelligence can turn musical language into visual representations, designed first of all for people who are deaf or hard of hearing. This repository contains the demonstrator, version 0.10.1: a TouchDesigner project, the scripts that build it and the ComfyUI workflows that generate the images.
+The project studies how generative artificial intelligence can turn musical language into visual representations, designed first of all for people who are deaf or hard of hearing. This repository contains the demonstrator, version 0.10.2: a TouchDesigner project, the scripts that build it and the ComfyUI workflows that generate the images.
 
 > This software was produced with funding from the Italian Ministry of University and Research under the PRIN AFAM 2024 call.
 
@@ -65,7 +65,7 @@ Versions the prototype was developed and tested with (details in `versions.txt`)
 - TouchDesigner 2025.33230;
 - ComfyUI 0.46.3 running locally, with the ComfyUI-TD 1.1.12 nodes;
 - for Schema B the SD-Turbo model (`sd_turbo.safetensors`); for Schema C FLUX.2 [klein] 4B (`flux-2-klein-4b-fp8.safetensors`, `qwen_3_4b.safetensors`, `flux2-vae.safetensors`);
-- the PRIN audio analysis engine by Mattia Amato (`github.com/mattiaamato-hub/prin`), which is not part of this repository.
+- the audio analysis engine by Mattia Amato, *LUDWIG Music Features Extraction (Live)* v1.1.0 (https://github.com/mattiaamato-hub/ludwig), called PRIN in the scripts; it is not part of this repository.
 
 The scene is 1920×1080. The free Non-Commercial licence of TouchDesigner limits the resolution to 1280×1280: the project opens, but with that limit.
 
@@ -106,6 +106,7 @@ This is a demonstrator, not a finished product.
 
 | Version | Changes |
 |---|---|
+| 0.10.2 | Citation, DOI and new address of the audio analysis engine. The TouchDesigner project and the workflows are identical to version 0.10; in the scripts only the opening comment of `ludwig_build_prin.py` changes |
 | 0.10.1 | Documentation and citation data in English, with an Italian translation. The TouchDesigner project, the scripts and the workflows are identical to version 0.10 |
 | 0.10 | First public version, documented in Italian |
 
@@ -118,7 +119,7 @@ The images come from open-weight models run locally inside ComfyUI; the prototyp
 - Prototype development: Giuseppe Bruno, research appointment on generative artificial intelligence.
 - Scientific lead of the project: Lucrezia Proietti.
 - The mapping between descriptors, emotions and sign applies the project's working table (Tabella_LUDWIG_v2), by Matteo Marucci.
-- Audio analysis engine: Mattia Amato.
+- Audio analysis engine: Mattia Amato, *LUDWIG Music Features Extraction (Live)*, https://doi.org/10.5281/zenodo.25753391 (all versions).
 
 ## Licence
 
@@ -133,6 +134,10 @@ Citation data are in the `CITATION.cff` file. The code is published at https://g
 > Bruno, G. (2026). *LUDWIG: a prototype for translating music into a real-time visual sign* [Software]. Zenodo. https://doi.org/10.5281/zenodo.25584515
 
 This DOI covers all versions and always resolves to the latest one. Each version also has its own DOI, listed under "Versions" on the Zenodo page: to refer to a specific version, add its number to the citation and use that DOI.
+
+The audio analysis engine is a separate work with its own citation. The prototype was developed with the code of version v1.1.0:
+
+> Amato, M. (2026). *LUDWIG Music Features Extraction (Live)* (Version v1.1.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25759468
 
 ## Funding
 
