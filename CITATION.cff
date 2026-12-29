@@ -5,7 +5,7 @@ cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
 type: software
 title: "LUDWIG: a prototype for translating music into a real-time visual sign"
-version: "0.10.1"
+version: "0.10.2"
 authors:
   - family-names: Bruno
     given-names: Giuseppe
@@ -45,6 +45,25 @@ abstract: >-
   registrazioni musicali. Il software è stato realizzato con il finanziamento del Ministero
   dell'Università e della Ricerca nell'ambito del Bando PRIN AFAM 2024 (progetto "LUDWIG", CUP
   B53C25003540001).
-date-released: "2026-12-24"
+date-released: "2026-12-29"
 repository-code: "https://github.com/giuseppebr1/prin-ludwig"
 doi: 10.5281/zenodo.25584515
+references:
+  - type: software
+    title: "LUDWIG Music Features Extraction (Live)"
+    version: "1.1.0"
+    authors:
+      - family-names: Amato
+        given-names: Mattia
+        orcid: "https://orcid.org/0009-0002-1753-2540"
+    year: 2026
+    publisher:
+      name: Zenodo
+    doi: 10.5281/zenodo.25759468
+    identifiers:
+      - type: doi
+        value: 10.5281/zenodo.25753391
+        description: "DOI for all versions"
+    repository-code: "https://github.com/mattiaamato-hub/ludwig"
+    license: MIT
+    notes: "Audio analysis engine used by the prototype; not included in this repository."
