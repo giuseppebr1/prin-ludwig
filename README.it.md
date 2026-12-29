@@ -15,7 +15,7 @@
 
 Prototipo, versione alpha, del progetto **PRIN AFAM 2024 "LUDWIG"** (CUP B53C25003540001), sviluppato dal Conservatorio Statale di Musica "G. Briccialdi" di Terni in collaborazione con il Conservatorio di Musica "A. Scarlatti" di Palermo.
 
-Il progetto studia come trasformare il linguaggio musicale in rappresentazioni visive con l'intelligenza artificiale generativa, pensando prima di tutto a chi è sordo o ipoacusico. Questo deposito contiene il dimostratore, versione 0.10.1: un progetto TouchDesigner, gli script che lo costruiscono e i workflow ComfyUI che generano le immagini.
+Il progetto studia come trasformare il linguaggio musicale in rappresentazioni visive con l'intelligenza artificiale generativa, pensando prima di tutto a chi è sordo o ipoacusico. Questo deposito contiene il dimostratore, versione 0.10.2: un progetto TouchDesigner, gli script che lo costruiscono e i workflow ComfyUI che generano le immagini.
 
 > Il software è stato realizzato con il finanziamento del Ministero dell'Università e della Ricerca nell'ambito del Bando PRIN AFAM 2024.
 
@@ -63,7 +63,7 @@ Versioni con cui il prototipo è stato sviluppato e provato (dettagli in `versio
 - TouchDesigner 2025.33230;
 - ComfyUI 0.46.3 in locale, con i nodi ComfyUI-TD 1.1.12;
 - per lo Schema B il modello SD-Turbo (`sd_turbo.safetensors`); per lo Schema C FLUX.2 [klein] 4B (`flux-2-klein-4b-fp8.safetensors`, `qwen_3_4b.safetensors`, `flux2-vae.safetensors`);
-- il motore di analisi audio PRIN di Mattia Amato (`github.com/mattiaamato-hub/prin`), che non fa parte di questo deposito.
+- il motore di analisi audio di Mattia Amato, *LUDWIG Music Features Extraction (Live)* v1.1.0 (https://github.com/mattiaamato-hub/ludwig), chiamato PRIN negli script; non fa parte di questo deposito.
 
 La scena è a 1920×1080. La licenza gratuita Non-Commercial di TouchDesigner limita la risoluzione a 1280×1280: il progetto si apre, ma con quel limite.
 
@@ -104,6 +104,7 @@ Per ricostruire la rete da zero si eseguono dentro TouchDesigner, in quest'ordin
 
 | Versione | Modifiche |
 |---|---|
+| 0.10.2 | Citazione, DOI e nuovo indirizzo del motore di analisi audio. Il progetto TouchDesigner e i workflow sono identici alla versione 0.10; negli script cambia solo il commento iniziale di `ludwig_build_prin.py` |
 | 0.10.1 | Documentazione e dati di citazione in inglese, con traduzione italiana. Il progetto TouchDesigner, gli script e i workflow sono identici alla versione 0.10 |
 | 0.10 | Prima versione pubblica, documentata in italiano |
 
@@ -116,7 +117,7 @@ Le immagini nascono da modelli a pesi aperti eseguiti in locale dentro ComfyUI; 
 - Sviluppo del prototipo: Giuseppe Bruno, incarico di ricerca sull'intelligenza artificiale generativa.
 - Responsabile scientifica del progetto: Lucrezia Proietti.
 - La mappatura tra descrittori, emozioni e segno applica la tabella di lavoro del progetto (Tabella_LUDWIG_v2), di Matteo Marucci.
-- Motore di analisi audio: Mattia Amato.
+- Motore di analisi audio: Mattia Amato, *LUDWIG Music Features Extraction (Live)*, https://doi.org/10.5281/zenodo.25753391 (tutte le versioni).
 
 ## Licenza
 
@@ -131,6 +132,10 @@ I dati per la citazione sono nel file `CITATION.cff`. Il codice è pubblicato su
 > Bruno, G. (2026). *LUDWIG: a prototype for translating music into a real-time visual sign* [Software]. Zenodo. https://doi.org/10.5281/zenodo.25584515
 
 Questo DOI vale per tutte le versioni e porta sempre alla più recente. Ogni versione ha anche un DOI proprio, elencato alla voce "Versions" della pagina Zenodo: per riferirsi a una versione precisa si aggiunge il suo numero alla citazione e si usa quel DOI.
+
+Il motore di analisi audio è un'opera distinta, con una citazione propria. Il prototipo è stato sviluppato con il codice della versione v1.1.0:
+
+> Amato, M. (2026). *LUDWIG Music Features Extraction (Live)* (Version v1.1.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25759468
 
 ## Finanziamento
 
